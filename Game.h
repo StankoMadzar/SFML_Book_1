@@ -20,8 +20,8 @@ private:
 	bool mIsMovingDown;
 	bool mIsMovingLeft;
 	bool mIsMovingRight;
-	float PlayerSpeed;
-	sf::Time TimePerFrame;
+	static const float PlayerSpeed;
+	static const sf::Time TimePerFrame;
 	void handlePlayerInput(sf::Keyboard::Key key, bool isPressed);
 };
 

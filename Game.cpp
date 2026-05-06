@@ -1,5 +1,8 @@
 #include "Game.h"
 
+const float Game::PlayerSpeed = 100.f;
+const sf::Time Game::TimePerFrame = sf::seconds(1.f / 60.f);
+
 Game::Game()
 	: mWindow(sf::VideoMode(640, 480), "SFML Game 1"), 
 	mPlayer(), 
@@ -11,8 +14,6 @@ Game::Game()
 	mPlayer.setRadius(40.f);
 	mPlayer.setPosition(100.f, 100.f);
 	mPlayer.setFillColor(sf::Color::Cyan);
-	PlayerSpeed = 50.0f;
-	TimePerFrame = sf::seconds(1.f / 60.f);
 }
 
 void Game::run()
