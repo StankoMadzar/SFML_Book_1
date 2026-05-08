@@ -4,16 +4,21 @@ const float Game::PlayerSpeed = 100.f;
 const sf::Time Game::TimePerFrame = sf::seconds(1.f / 60.f);
 
 Game::Game()
-	: mWindow(sf::VideoMode(640, 480), "SFML Game 1"), 
-	mPlayer(), 
+	: mWindow(sf::VideoMode(640, 480), "SFML Game 1"),
+	mTexture(),
+	mPlayer(),
 	mIsMovingUp(false),
 	mIsMovingDown(false),
 	mIsMovingRight(false),
 	mIsMovingLeft(false)
 {
-	mPlayer.setRadius(40.f);
+	if (!mTexture.loadFromFile("../Textures/Eagle.png"))
+	{
+		std::cerr << "ERROR::GAME::PLAYER TEXTURE NOT LOADED" << std::endl;
+	}
+	
+	mPlayer.setTexture(mTexture);
 	mPlayer.setPosition(100.f, 100.f);
-	mPlayer.setFillColor(sf::Color::Cyan);
 }
 
 void Game::run()

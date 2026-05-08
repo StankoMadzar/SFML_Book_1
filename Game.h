@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
+#include <iostream>
 
 class Game
 {
@@ -15,7 +16,8 @@ private:
 	void render();
 private:
 	sf::RenderWindow mWindow;
-	sf::CircleShape mPlayer;
+	sf::Texture mTexture;
+	sf::Sprite mPlayer;
 	bool mIsMovingUp;
 	bool mIsMovingDown;
 	bool mIsMovingLeft;
